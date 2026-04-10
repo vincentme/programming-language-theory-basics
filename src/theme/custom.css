@@ -1,0 +1,52 @@
+/* 中文排版优化 */
+body {
+    font-family: "LXGW WenKai", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+    line-height: 1.8;
+}
+
+/* 代码块样式 */
+code {
+    font-family: "JetBrains Mono", "Fira Code", "Source Code Pro", monospace;
+    font-size: 0.9em;
+}
+
+pre code {
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+/* 数学公式居中 */
+.MathJax {
+    font-size: 1.05em !important;
+}
+
+/* 引用块样式 */
+blockquote {
+    border-left: 4px solid #4a90d9;
+    padding: 0.5em 1em;
+    margin: 1em 0;
+    background: #f8f9fa;
+    border-radius: 0 4px 4px 0;
+}
+
+/* 表格优化 */
+table {
+    margin: 1em 0;
+    border-collapse: collapse;
+    width: auto;
+}
+
+th, td {
+    padding: 0.5em 1em;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: #f0f4f8;
+    font-weight: bold;
+}
+
+/* 章节间距 */
+.chapter {
+    margin-bottom: 2em;
+}
