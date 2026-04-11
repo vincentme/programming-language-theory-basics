@@ -10,9 +10,9 @@
 
 | 结构规则 | 逻辑含义 | 类型系统中的体现 | 示例 |
 |---------|---------|---------------|------|
-| **交换（Exchange）** | 假设的顺序无关 | 环境中变量的顺序不影响类型判断 | $\Gamma_1, x:A, y:B, \Gamma_2 \vdash t:T$ 蕴含 $\Gamma_1, y:B, x:A, \Gamma_2 \vdash t:T$ |
-| **弱化（Weakening）** | 可以引入多余的假设 | 未使用的变量可以出现在环境中 | $\Gamma \vdash t:T$ 蕴含 $\Gamma, x:A \vdash t:T$（$x$ 不在 $t$ 中自由出现） |
-| **收缩（Contraction）** | 两个相同假设可合并为一个 | 同一变量可被使用多次 | $\Gamma, x:A, x:A \vdash t:T$ 蕴含 $\Gamma, x:A \vdash t:T$ |
+| **交换（Exchange）** | 假设的顺序无关 | 环境中变量的顺序不影响类型判断 | \\(\Gamma_1, x:A, y:B, \Gamma_2 \vdash t:T\\) 蕴含 \\(\Gamma_1, y:B, x:A, \Gamma_2 \vdash t:T\\) |
+| **弱化（Weakening）** | 可以引入多余的假设 | 未使用的变量可以出现在环境中 | \\(\Gamma \vdash t:T\\) 蕴含 \\(\Gamma, x:A \vdash t:T\\)（\\(x\\) 不在 \\(t\\) 中自由出现） |
+| **收缩（Contraction）** | 两个相同假设可合并为一个 | 同一变量可被使用多次 | \\(\Gamma, x:A, x:A \vdash t:T\\) 蕴含 \\(\Gamma, x:A \vdash t:T\\) |
 
 **交换**说变量顺序无所谓，**弱化**说变量可以不用，**收缩**说变量可以重复使用。这三条规则在常规类型系统中**隐含成立**——STLC的类型规则设计时，我们从未限制变量的使用次数。
 
@@ -75,7 +75,7 @@ $$q ::= \text{lin} \mid \text{un}$$
 - `lin`：线性——恰好使用一次，用后即释放
 - `un`：无限制——任意使用，由GC回收
 
-类型变为**限定类型** $qP$，其中 $P$ 是"预类型"（如 `Bool`、$T_1 * T_2$、$T_1 \to T_2$）：
+类型变为**限定类型** \\(qP\\)，其中 \\(P\\) 是"预类型"（如 `Bool`、\\(T_1 * T_2\\)、\\(T_1 \to T_2\\)）：
 
 $$T ::= q\,\text{Bool} \mid q(T_1 * T_2) \mid q(T_1 \to T_2)$$
 
@@ -93,17 +93,17 @@ $$T ::= q\,\text{Bool} \mid q(T_1 * T_2) \mid q(T_1 \to T_2)$$
 
 $$\frac{\Gamma_1 \vdash t_1 : T_{11} \to T_{12} \quad \Gamma_2 \vdash t_2 : T_{11}}{\Gamma_1 \circ \Gamma_2 \vdash t_1\ t_2 : T_{12}}$$
 
-其中 $\Gamma = \Gamma_1 \circ \Gamma_2$ 的分裂规则为：
+其中 \\(\Gamma = \Gamma_1 \circ \Gamma_2\\) 的分裂规则为：
 
 | 规则 | 含义 |
 |------|------|
-| $\emptyset = \emptyset \circ \emptyset$ | 空环境分裂为两个空环境 |
-| $\Gamma, x:\text{lin}\ P = (\Gamma_1, x:\text{lin}\ P) \circ \Gamma_2$（若 $\Gamma = \Gamma_1 \circ \Gamma_2$） | 线性变量只进入一侧 |
-| $\Gamma, x:\text{un}\ P = (\Gamma_1, x:\text{un}\ P) \circ (\Gamma_2, x:\text{un}\ P)$（若 $\Gamma = \Gamma_1 \circ \Gamma_2$） | 无限制变量进入两侧 |
+| \\(\emptyset = \emptyset \circ \emptyset\\) | 空环境分裂为两个空环境 |
+| \\(\Gamma, x:\text{lin}\ P = (\Gamma_1, x:\text{lin}\ P) \circ \Gamma_2\\)（若 \\(\Gamma = \Gamma_1 \circ \Gamma_2\\)） | 线性变量只进入一侧 |
+| \\(\Gamma, x:\text{un}\ P = (\Gamma_1, x:\text{un}\ P) \circ (\Gamma_2, x:\text{un}\ P)\\)（若 \\(\Gamma = \Gamma_1 \circ \Gamma_2\\)） | 无限制变量进入两侧 |
 
 **直觉**：无限制变量像"可以复印的资料"——两边各一份；线性变量像"唯一的火车票"——只能给一个人用。
 
-**示例**：证明 $x:\text{un}\ T_1 \to T_2, y:\text{lin}\ T_1 \vdash x\ y : T_2$
+**示例**：证明 \\(x:\text{un}\ T_1 \to T_2, y:\text{lin}\ T_1 \vdash x\ y : T_2\\)
 
 ```
 环境分裂：{x:un T₁→T₂, y:lin T₁} = {x:un T₁→T₂} ∘ {x:un T₁→T₂, y:lin T₁}
@@ -115,7 +115,7 @@ $$\frac{\Gamma_1 \vdash t_1 : T_{11} \to T_{12} \quad \Gamma_2 \vdash t_2 : T_{1
 Γ₁ ∘ Γ₂ ⊢ x y : T₂    (App)
 ```
 
-注意 $y$ 只出现在 $\Gamma_2$ 中——它被"分给"了参数这一侧，函数侧无法再使用它。
+注意 \\(y\\) 只出现在 \\(\Gamma_2\\) 中——它被"分给"了参数这一侧，函数侧无法再使用它。
 
 #### 10.3.4 包含约束
 
@@ -134,13 +134,13 @@ $$\frac{\Gamma_1 \vdash t_1 : T_{11} \to T_{12} \quad \Gamma_2 \vdash t_2 : T_{1
 
 $$\frac{\text{un}(\Gamma_1, \Gamma_2)}{\Gamma_1, x:T, \Gamma_2 \vdash x:T} \text{(T-Var)}$$
 
-前提 $\text{un}(\Gamma_1, \Gamma_2)$ 要求 $x$ 之外的环境中只有无限制绑定——确保线性变量不会"闲置"。
+前提 \\(\text{un}(\Gamma_1, \Gamma_2)\\) 要求 \\(x\\) 之外的环境中只有无限制绑定——确保线性变量不会"闲置"。
 
 **抽象规则**：
 
 $$\frac{q(\Gamma) \quad \Gamma, x:T_1 \vdash t_2 : T_2}{\Gamma \vdash q\lambda x:T_1.t_2 : q(T_1 \to T_2)} \text{(T-Abs)}$$
 
-前提 $q(\Gamma)$ 要求环境满足限定符 $q$ 的约束：若 $q = \text{un}$，则环境中只能有无限制绑定（因为无限制函数可以被多次调用，内部不能捕获线性变量）。
+前提 \\(q(\Gamma)\\) 要求环境满足限定符 \\(q\\) 的约束：若 \\(q = \text{un}\\)，则环境中只能有无限制绑定（因为无限制函数可以被多次调用，内部不能捕获线性变量）。
 
 **应用规则**：
 
@@ -148,7 +148,7 @@ $$\frac{\Gamma_1 \vdash t_1 : q(T_{11} \to T_{12}) \quad \Gamma_2 \vdash t_2 : T
 
 环境分裂确保线性变量只被"分给"一个子项。
 
-> **与5.4节的对比**：STLC的App规则中，$\Gamma$ 直接传给两个前提；线性类型的App规则则将 $\Gamma$ 分裂为 $\Gamma_1$ 和 $\Gamma_2$。这个看似微小的变化，正是控制变量使用次数的关键。
+> **与5.4节的对比**：STLC的App规则中，\\(\Gamma\\) 直接传给两个前提；线性类型的App规则则将 \\(\Gamma\\) 分裂为 \\(\Gamma_1\\) 和 \\(\Gamma_2\\)。这个看似微小的变化，正是控制变量使用次数的关键。
 
 ### 10.4 仿射类型与Rust所有权
 
@@ -244,7 +244,7 @@ fn processFile(allocator: std.mem.Allocator) !void {
 #### 本章练习
 
 1. **结构规则**：在STLC中，弱化引理说的是什么？为什么线性类型系统不允许弱化？如果线性类型系统允许弱化，会导致什么问题？
-2. **环境分裂**：在线性类型系统中，对 $\Gamma = x:\text{un}\ T_1, y:\text{lin}\ T_2, z:\text{un}\ T_3$，给出所有合法的分裂 $\Gamma = \Gamma_1 \circ \Gamma_2$。
+2. **环境分裂**：在线性类型系统中，对 \\(\Gamma = x:\text{un}\ T_1, y:\text{lin}\ T_2, z:\text{un}\ T_3\\)，给出所有合法的分裂 \\(\Gamma = \Gamma_1 \circ \Gamma_2\\)。
 3. **Rust对照**：以下Rust代码为什么不能通过编译？用子结构类型系统的概念解释。
    ```rust
    let v = vec![1, 2, 3];

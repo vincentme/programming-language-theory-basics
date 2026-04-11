@@ -4,7 +4,7 @@
 
 Lambda演算中没有内置的递归机制，但可以通过**不动点组合子**实现递归。
 
-**不动点：** 若 $f\ x = x$，则 $x$ 是 $f$ 的不动点。不动点组合子 $Y$ 满足 $Y\ g$ 是 $g$ 的不动点，即 $g\ (Y\ g) = Y\ g$。
+**不动点：** 若 \\(f\ x = x\\)，则 \\(x\\) 是 \\(f\\) 的不动点。不动点组合子 \\(Y\\) 满足 \\(Y\ g\\) 是 \\(g\\) 的不动点，即 \\(g\ (Y\ g) = Y\ g\\)。
 
 **为什么需要不动点来实现递归？** 考虑阶乘函数：
 
@@ -18,13 +18,13 @@ fact = λn. if (iszero n) 1 (times n (fact (pred n)))
 fact_gen = λf.λn. if (iszero n) 1 (times n (f (pred n)))
 ```
 
-现在需要一个 $f$ 使得 $f = \text{fact\_gen}\ f$——这正是不动点！$Y$ 组合子就是用来找到这个不动点的。
+现在需要一个 \\(f\\) 使得 \\(f = \text{fact\_gen}\ f\\)——这正是不动点！\\(Y\\) 组合子就是用来找到这个不动点的。
 
 **Y组合子：**
 
 $$Y = \lambda f.(\lambda x.f\ (x\ x))\ (\lambda x.f\ (x\ x))$$
 
-**验证 $Y\ g \longrightarrow^* g\ (Y\ g)$：**
+**验证 \\(Y\ g \longrightarrow^* g\ (Y\ g)\\)：**
 
 $$\begin{aligned}
 Y\ g &= (\lambda f.(\lambda x.f\ (x\ x))\ (\lambda x.f\ (x\ x)))\ g \\
@@ -33,13 +33,13 @@ Y\ g &= (\lambda f.(\lambda x.f\ (x\ x))\ (\lambda x.f\ (x\ x)))\ g \\
 &= g\ (Y\ g)
 \end{aligned}$$
 
-> **注意**：标准Y组合子仅在**传名调用**下有效。在传值调用下，$Y\ g$ 会先求值参数 $(\lambda x.g\ (x\ x))(\lambda x.g\ (x\ x))$，导致无限循环，永远无法进入 $g$ 的函数体。
+> **注意**：标准Y组合子仅在**传名调用**下有效。在传值调用下，\\(Y\ g\\) 会先求值参数 \\((\lambda x.g\ (x\ x))(\lambda x.g\ (x\ x))\\)，导致无限循环，永远无法进入 \\(g\\) 的函数体。
 
 **传值调用下的Z组合子：**
 
 $$Z = \lambda f.(\lambda x.f\ (\lambda v.x\ x\ v))\ (\lambda x.f\ (\lambda v.x\ x\ v))$$
 
-Z组合子通过在 $x\ x$ 外包裹一层 $\lambda v$，延迟了自应用的求值，使得传值调用下可以正常工作。
+Z组合子通过在 \\(x\ x\\) 外包裹一层 \\(\lambda v\\)，延迟了自应用的求值，使得传值调用下可以正常工作。
 
 **Z组合子实现递归的示例：**
 

@@ -4,11 +4,11 @@
 
 ### 4.1 Beta归约
 
-Beta归约（$\beta$-reduction）是Lambda演算的核心计算规则：
+Beta归约（\\(\beta\\)-reduction）是Lambda演算的核心计算规则：
 
 $$(\lambda x.t_1)\ t_2 \longrightarrow [x \mapsto t_2]t_1$$
 
-形如 $(\lambda x.t_1)\ t_2$ 的项称为 **redex**（可归约表达式，reducible expression 的缩写）。
+形如 \\((\lambda x.t_1)\ t_2\\) 的项称为 **redex**（可归约表达式，reducible expression 的缩写）。
 
 **逐步归约示例：**
 
@@ -29,7 +29,7 @@ $$(\lambda x.x\ x)(\lambda x.x\ x) \longrightarrow (\lambda x.x\ x)(\lambda x.x\
 
 这个项归约后得到自身，永远不会终止——这就是Lambda演算中的"无限循环"。
 
-**范式：** 无法继续归约的项。上例中 $y$ 和 $a$ 是范式，第三例发散（无范式）。
+**范式：** 无法继续归约的项。上例中 \\(y\\) 和 \\(a\\) 是范式，第三例发散（无范式）。
 
 > 范式是计算的"最终结果"。但并非所有项都有范式——上面的第三例就是一个无限循环。
 
@@ -37,7 +37,7 @@ $$(\lambda x.x\ x)(\lambda x.x\ x) \longrightarrow (\lambda x.x\ x)(\lambda x.x\
 
 当项中存在多个redex时，归约顺序可能不同。Church-Rosser定理保证了最终结果的一致性。
 
-**Church-Rosser定理：** 若 $t \longrightarrow^* t_1$ 且 $t \longrightarrow^* t_2$，则存在 $t_3$ 使得 $t_1 \longrightarrow^* t_3$ 且 $t_2 \longrightarrow^* t_3$。
+**Church-Rosser定理：** 若 \\(t \longrightarrow^* t_1\\) 且 \\(t \longrightarrow^* t_2\\)，则存在 \\(t_3\\) 使得 \\(t_1 \longrightarrow^* t_3\\) 且 \\(t_2 \longrightarrow^* t_3\\)。
 
 用图表示：
 
@@ -53,7 +53,7 @@ $$(\lambda x.x\ x)(\lambda x.x\ x) \longrightarrow (\lambda x.x\ x)(\lambda x.x\
         t₃
 ```
 
-**具体示例：** 考虑 $(\lambda x.a)\ ((\lambda y.b)\ c)$，其中包含两个redex：
+**具体示例：** 考虑 \\((\lambda x.a)\ ((\lambda y.b)\ c)\\)，其中包含两个redex：
 
 ```
 路径1：先归约外层          路径2：先归约内层
@@ -66,7 +66,7 @@ $$(\lambda x.x\ x)(\lambda x.x\ x) \longrightarrow (\lambda x.x\ x)(\lambda x.x\
 
 **重要推论：**
 
-1. **范式唯一**：若 $t_1$ 和 $t_2$ 都是 $t$ 的范式，则 $t_1 \equiv_\alpha t_2$（因为范式无法继续归约，所以 $t_1 = t_3 = t_2$）
+1. **范式唯一**：若 \\(t_1\\) 和 \\(t_2\\) 都是 \\(t\\) 的范式，则 \\(t_1 \equiv_\alpha t_2\\)（因为范式无法继续归约，所以 \\(t_1 = t_3 = t_2\\)）
 2. **结果不依赖归约路径**：无论选择哪种归约顺序，只要能到达范式，结果都相同
 
 > Church-Rosser定理排除了"两条路径归约到不同范式"的可能性——如果存在两个范式，它们必定可以通过进一步归约汇合到同一个项，而范式无法继续归约，所以它们必然相同。
@@ -102,18 +102,18 @@ $$\begin{aligned}
 
 ### 4.4 操作语义
 
-操作语义通过描述程序执行步骤来定义程序含义，是连接语法和类型系统的桥梁。求值关系是一种定义在项上的二元关系（参见1.2节），$t \longrightarrow t'$ 表示 $t$ 与 $t'$ 处于求值关系中。
+操作语义通过描述程序执行步骤来定义程序含义，是连接语法和类型系统的桥梁。求值关系是一种定义在项上的二元关系（参见1.2节），\\(t \longrightarrow t'\\) 表示 \\(t\\) 与 \\(t'\\) 处于求值关系中。
 
 | 风格         | 描述                      | 特点                 |
 | ------------ | ------------------------- | -------------------- |
-| **小步语义** | 单步转换 $t \to t'$       | 精细控制，适合并发   |
-| **大步语义** | 直接求值 $t \Downarrow v$ | 简洁，适合确定性计算 |
+| **小步语义** | 单步转换 \\(t \to t'\\)       | 精细控制，适合并发   |
+| **大步语义** | 直接求值 \\(t \Downarrow v\\) | 简洁，适合确定性计算 |
 
-> **说明**：本节示例使用带类型注解的Lambda项 $\lambda x:T.t$，这是简单类型Lambda演算（STLC）的语法。STLC将在第5章正式介绍，此处读者只需理解 $\lambda x:T.t$ 表示"参数 $x$ 的类型为 $T$ 的函数"即可。
+> **说明**：本节示例使用带类型注解的Lambda项 \\(\lambda x:T.t\\)，这是简单类型Lambda演算（STLC）的语法。STLC将在第5章正式介绍，此处读者只需理解 \\(\lambda x:T.t\\) 表示"参数 \\(x\\) 的类型为 \\(T\\) 的函数"即可。
 
 #### 4.4.1 小步语义
 
-**单步求值关系：** $t \longrightarrow t'$
+**单步求值关系：** \\(t \longrightarrow t'\\)
 
 **STLC求值规则：**
 
@@ -123,12 +123,12 @@ $$\frac{t_1 \longrightarrow t_1'}{t_1\ t_2 \longrightarrow t_1'\ t_2} \text{(E-A
 
 $$\frac{t_2 \longrightarrow t_2'}{v_1\ t_2 \longrightarrow v_1\ t_2'} \text{(E-App2)}$$
 
-**为什么要分三条规则？** 因为函数应用 $t_1\ t_2$ 的求值需要确定顺序：
-1. 先求值函数位置 $t_1$（E-App1）
-2. 函数位置是值后，再求值参数位置 $t_2$（E-App2）
+**为什么要分三条规则？** 因为函数应用 \\(t_1\ t_2\\) 的求值需要确定顺序：
+1. 先求值函数位置 \\(t_1\\)（E-App1）
+2. 函数位置是值后，再求值参数位置 \\(t_2\\)（E-App2）
 3. 两者都是值后，执行β归约（E-AppAbs）
 
-**完整求值示例：** 求 $(\lambda x:\text{Bool}.\lambda y:\text{Bool}.x)\ \text{true}\ \text{false}$ 的值
+**完整求值示例：** 求 \\((\lambda x:\text{Bool}.\lambda y:\text{Bool}.x)\ \text{true}\ \text{false}\\) 的值
 
 ```
 步骤1：(λx:Bool.λy:Bool.x) true false
@@ -144,14 +144,14 @@ $$\frac{t_2 \longrightarrow t_2'}{v_1\ t_2 \longrightarrow v_1\ t_2'} \text{(E-A
 最终结果：true
 ```
 
-**多步求值：** $t \longrightarrow^* t'$（自反传递闭包）
+**多步求值：** \\(t \longrightarrow^* t'\\)（自反传递闭包）
 
 > 这三条规则体现了传值调用的求值策略：先求值函数位置（E-App1），再求值参数位置（E-App2），两者都是值时才执行β归约（E-AppAbs）。
 
 **值、范式与卡住状态：**
 
-- **值**：由语法定义的计算结果形式（STLC中为 $\lambda x:T.t$），是求值策略的产物
-- **范式**：不存在 $t'$ 使得 $t \longrightarrow t'$，由归约关系定义
+- **值**：由语法定义的计算结果形式（STLC中为 \\(\lambda x:T.t\\)），是求值策略的产物
+- **范式**：不存在 \\(t'\\) 使得 \\(t \longrightarrow t'\\)，由归约关系定义
 - **卡住状态**：非值但无法继续求值的项（类型错误的表现）
 
 **三者的关系：** 值是范式（无法继续归约），但范式不一定是值。非值的范式就是卡住状态。
@@ -176,7 +176,7 @@ $$\mathbf{0}\ \mathbf{true} \quad \text{（将数值应用于布尔值——同�
 
 #### 4.4.2 大步语义
 
-**求值关系：** $t \Downarrow v$
+**求值关系：** \\(t \Downarrow v\\)
 
 **STLC大步规则：**
 
@@ -184,7 +184,7 @@ $$\frac{}{v \Downarrow v} \text{(B-Value)}$$
 
 $$\frac{t_1 \Downarrow \lambda x:T.t \quad t_2 \Downarrow v_2 \quad [x \mapsto v_2]t \Downarrow v}{t_1\ t_2 \Downarrow v} \text{(B-App)}$$
 
-**大步语义求值示例：** 同样求 $(\lambda x:\text{Bool}.\lambda y:\text{Bool}.x)\ \text{true}\ \text{false}$
+**大步语义求值示例：** 同样求 \\((\lambda x:\text{Bool}.\lambda y:\text{Bool}.x)\ \text{true}\ \text{false}\\)
 
 ```
 需要证明：(λx:Bool.λy:Bool.x) true false ⇓ true
@@ -214,11 +214,11 @@ $$\frac{t_1 \Downarrow \lambda x:T.t \quad t_2 \Downarrow v_2 \quad [x \mapsto v
 
 #### 本章练习
 
-1. **β归约练习**：逐步归约 $(\lambda x.\lambda y.x\ y)\ (\lambda z.z)\ a$，写出每一步使用了哪条归约规则。
-2. **求值策略对比**：对项 $(\lambda x.\lambda y.y)\ ((\lambda z.z)\ w)$，分别用传值调用和传名调用进行归约，观察步骤是否不同、最终结果是否相同。
+1. **β归约练习**：逐步归约 \\((\lambda x.\lambda y.x\ y)\ (\lambda z.z)\ a\\)，写出每一步使用了哪条归约规则。
+2. **求值策略对比**：对项 \\((\lambda x.\lambda y.y)\ ((\lambda z.z)\ w)\\)，分别用传值调用和传名调用进行归约，观察步骤是否不同、最终结果是否相同。
 3. **识别卡住状态**：在包含布尔值和数值的语言中，以下哪些项是卡住状态？为什么？
-   - $\mathbf{true}\ 1$
-   - $(\lambda x.x)\ \mathbf{true}$
-   - $0\ \mathbf{false}$
+   - \\(\mathbf{true}\ 1\\)
+   - \\((\lambda x.x)\ \mathbf{true}\\)
+   - \\(0\ \mathbf{false}\\)
 
 ---

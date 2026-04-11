@@ -28,7 +28,7 @@ t &::= x \mid \lambda x:T.t \mid t_1\ t_2 & \text{（项）} \\
 v &::= \lambda x:T.t & \text{（值）}
 \end{aligned}$$
 
-其中 $A$ 表示基础类型（如 Bool、Nat），$T_1 \to T_2$ 表示函数类型。
+其中 \\(A\\) 表示基础类型（如 Bool、Nat），\\(T_1 \to T_2\\) 表示函数类型。
 
 ### 5.3 类型判断
 
@@ -36,23 +36,23 @@ v &::= \lambda x:T.t & \text{（值）}
 
 $$\Gamma \vdash t : T$$
 
-读作："在环境 $\Gamma$ 下，项 $t$ 具有类型 $T$"
+读作："在环境 \\(\Gamma\\) 下，项 \\(t\\) 具有类型 \\(T\\)"
 
 **类型环境：** 变量到类型的映射
 
 $$\Gamma = x_1:T_1, x_2:T_2, \ldots, x_n:T_n$$
 
-**环境扩展：** $\Gamma, x:T$ 表示在 $\Gamma$ 中添加绑定 $x:T$
+**环境扩展：** \\(\Gamma, x:T\\) 表示在 \\(\Gamma\\) 中添加绑定 \\(x:T\\)
 
-**环境查找：** $\Gamma(x)$ 表示在环境 $\Gamma$ 中查找 $x$ 的类型绑定。若 $x$ 不在 $\Gamma$ 中，则查找失败。
+**环境查找：** \\(\Gamma(x)\\) 表示在环境 \\(\Gamma\\) 中查找 \\(x\\) 的类型绑定。若 \\(x\\) 不在 \\(\Gamma\\) 中，则查找失败。
 
 **具体示例：**
 
 | 类型判断                                                                 | 含义                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| $x:\text{Bool} \vdash x : \text{Bool}$                                   | 在 $x$ 是布尔类型的环境中，$x$ 的类型是 Bool              |
-| $\vdash \lambda x:\text{Bool}.x : \text{Bool} \to \text{Bool}$           | 在空环境中，恒等函数的类型是 Bool → Bool                  |
-| $f:\text{Bool} \to \text{Bool}, x:\text{Bool} \vdash f\ x : \text{Bool}$ | 在 $f$ 是函数、$x$ 是布尔值的环境中，$f\ x$ 的类型是 Bool |
+| \\(x:\text{Bool} \vdash x : \text{Bool}\\)                                   | 在 \\(x\\) 是布尔类型的环境中，\\(x\\) 的类型是 Bool              |
+| \\(\vdash \lambda x:\text{Bool}.x : \text{Bool} \to \text{Bool}\\)           | 在空环境中，恒等函数的类型是 Bool → Bool                  |
+| \\(f:\text{Bool} \to \text{Bool}, x:\text{Bool} \vdash f\ x : \text{Bool}\\) | 在 \\(f\\) 是函数、\\(x\\) 是布尔值的环境中，\\(f\ x\\) 的类型是 Bool |
 
 > 类型环境类似于编程中的作用域链：内层作用域可以遮蔽外层作用域的同名变量。
 
@@ -64,23 +64,23 @@ $$\Gamma = x_1:T_1, x_2:T_2, \ldots, x_n:T_n$$
 
 $$\frac{}{\Gamma \vdash x : T} \text{(Var)} \quad \text{若 } \Gamma(x) = T$$
 
-Var规则是一条公理（无前提）：若环境 $\Gamma$ 中记录了 $x$ 的类型为 $T$，则 $x$ 具有类型 $T$。若 $x$ 不在 $\Gamma$ 中，则该规则不适用——这意味着自由变量无法在空环境下获得类型判断。
+Var规则是一条公理（无前提）：若环境 \\(\Gamma\\) 中记录了 \\(x\\) 的类型为 \\(T\\)，则 \\(x\\) 具有类型 \\(T\\)。若 \\(x\\) 不在 \\(\Gamma\\) 中，则该规则不适用——这意味着自由变量无法在空环境下获得类型判断。
 
 **抽象规则：**
 
 $$\frac{\Gamma, x:T_1 \vdash t : T_2}{\Gamma \vdash \lambda x:T_1.t : T_1 \to T_2} \text{(Abs)}$$
 
-Abs规则：要判断 $\lambda x:T_1.t$ 的类型，需要将 $x:T_1$ 加入环境，然后判断函数体 $t$ 的类型。函数类型为 $T_1 \to T_2$，其中 $T_1$ 是参数类型，$T_2$ 是返回类型。
+Abs规则：要判断 \\(\lambda x:T_1.t\\) 的类型，需要将 \\(x:T_1\\) 加入环境，然后判断函数体 \\(t\\) 的类型。函数类型为 \\(T_1 \to T_2\\)，其中 \\(T_1\\) 是参数类型，\\(T_2\\) 是返回类型。
 
 **应用规则：**
 
 $$\frac{\Gamma \vdash t_1 : T_1 \to T_2 \quad \Gamma \vdash t_2 : T_1}{\Gamma \vdash t_1\ t_2 : T_2} \text{(App)}$$
 
-App规则：若 $t_1$ 是从 $T_1$ 到 $T_2$ 的函数，且 $t_2$ 的类型是 $T_1$（与参数类型匹配），则应用结果的类型是 $T_2$。
+App规则：若 \\(t_1\\) 是从 \\(T_1\\) 到 \\(T_2\\) 的函数，且 \\(t_2\\) 的类型是 \\(T_1\\)（与参数类型匹配），则应用结果的类型是 \\(T_2\\)。
 
 > 这三条规则与第1.4节介绍的推导规则形式完全一致。类型规则就是推导规则在类型系统中的具体应用。
 
-**逐步构建推导树：** 证明 $\vdash \lambda x:\text{Bool}.\lambda y:\text{Bool}.x : \text{Bool} \to \text{Bool} \to \text{Bool}$
+**逐步构建推导树：** 证明 \\(\vdash \lambda x:\text{Bool}.\lambda y:\text{Bool}.x : \text{Bool} \to \text{Bool} \to \text{Bool}\\)
 
 ```
 步骤1：目标是最外层的 Abs 规则
@@ -101,7 +101,7 @@ App规则：若 $t_1$ 是从 $T_1$ 到 $T_2$ 的函数，且 $t_2$ 的类型是 
 
 $$\frac{\frac{\frac{}{x:\text{Bool}, y:\text{Bool} \vdash x : \text{Bool}} \text{(Var)}}{x:\text{Bool} \vdash \lambda y:\text{Bool}.x : \text{Bool} \to \text{Bool}} \text{(Abs)}}{\vdash \lambda x:\text{Bool}.\lambda y:\text{Bool}.x : \text{Bool} \to \text{Bool} \to \text{Bool}} \text{(Abs)}$$
 
-**类型错误的项——为什么无法推导：** 尝试为 $(\lambda x:\text{Bool}.x)\ (\lambda y:\text{Bool}.\lambda z:\text{Bool}.y)$ 构建推导树
+**类型错误的项——为什么无法推导：** 尝试为 \\((\lambda x:\text{Bool}.x)\ (\lambda y:\text{Bool}.\lambda z:\text{Bool}.y)\\) 构建推导树
 
 ```
 步骤1：使用 App 规则
@@ -197,7 +197,7 @@ $$\text{若 } \Gamma, x:T_1 \vdash t : T_2 \text{ 且 } \Gamma \vdash v : T_1 \t
 类型系统的可判定性至关重要：
 
 - **可判定**意味着存在算法能在有限时间内判断任意程序是否良类型
-- STLC的类型检查是可判定的——给定 $\Gamma$ 和 $t$，算法必定在有限步内返回类型 $T$ 或报告类型错误
+- STLC的类型检查是可判定的——给定 \\(\Gamma\\) 和 \\(t\\)，算法必定在有限步内返回类型 \\(T\\) 或报告类型错误
 - 类型检查算法是一个**部分函数**：对良类型程序返回类型，对类型错误程序无定义（或报错）
 
 > 类型系统之所以能做到可判定，是因为它只检查程序的**语法结构**（类型注解），而不分析程序的**运行时行为**。这种"只看结构不看行为"的策略是可判定性的来源，也是类型系统必须保守的原因——它无法区分"运行时不会出错但类型不匹配"的程序。
@@ -218,11 +218,11 @@ $$\text{若 } \Gamma, x:T_1 \vdash t : T_2 \text{ 且 } \Gamma \vdash v : T_1 \t
 
 | 风格           | 特点                           | 类型注解         | 类型检查/推断     |
 | -------------- | ------------------------------ | ---------------- | ----------------- |
-| **Church风格** | 项携带显式类型注解             | $\lambda x:T.t$  | 只需检查          |
-| **Curry风格**  | 项不带类型注解，类型独立指派   | $\lambda x.t$    | 需要推断          |
+| **Church风格** | 项携带显式类型注解             | \\(\lambda x:T.t\\)  | 只需检查          |
+| **Curry风格**  | 项不带类型注解，类型独立指派   | \\(\lambda x.t\\)    | 需要推断          |
 
-- **Church风格**：类型是项的组成部分。不同的类型注解产生不同的项。例如 $\lambda x:\text{Bool}.x$ 和 $\lambda x:\text{Nat}.x$ 是不同的项。
-- **Curry风格**：类型是项的外部属性。同一个项可能有多种类型。例如 $\lambda x.x$ 既有 $\text{Bool} \to \text{Bool}$ 的类型，也有 $\text{Nat} \to \text{Nat}$ 的类型。
+- **Church风格**：类型是项的组成部分。不同的类型注解产生不同的项。例如 \\(\lambda x:\text{Bool}.x\\) 和 \\(\lambda x:\text{Nat}.x\\) 是不同的项。
+- **Curry风格**：类型是项的外部属性。同一个项可能有多种类型。例如 \\(\lambda x.x\\) 既有 \\(\text{Bool} \to \text{Bool}\\) 的类型，也有 \\(\text{Nat} \to \text{Nat}\\) 的类型。
 
 > TAPL主要使用Church风格（项携带类型注解），这也是ML、Java等语言的实际做法。Curry风格在理论研究中有其价值，但在实现中通常需要通过类型推断将Curry风格的项还原为Church风格的项。第9章将详细讨论类型推断。
 
@@ -234,28 +234,28 @@ $$\text{若 } \Gamma, x:T_1 \vdash t : T_2 \text{ 且 } \Gamma \vdash v : T_1 \t
 
 | 类型论                      | 逻辑                        |
 | --------------------------- | --------------------------- |
-| 类型 $A$                    | 命题 $A$                    |
-| 项 $t : A$                  | 命题 $A$ 的证明             |
-| 函数类型 $A \to B$          | 蕴含 $A \Rightarrow B$      |
-| 积类型 $A \times B$         | 合取 $A \land B$            |
-| 和类型 $A + B$              | 析取 $A \lor B$             |
-| 归约 $t \longrightarrow t'$ | 证明化简（cut elimination） |
+| 类型 \\(A\\)                    | 命题 \\(A\\)                    |
+| 项 \\(t : A\\)                  | 命题 \\(A\\) 的证明             |
+| 函数类型 \\(A \to B\\)          | 蕴含 \\(A \Rightarrow B\\)      |
+| 积类型 \\(A \times B\\)         | 合取 \\(A \land B\\)            |
+| 和类型 \\(A + B\\)              | 析取 \\(A \lor B\\)             |
+| 归约 \\(t \longrightarrow t'\\) | 证明化简（cut elimination） |
 
-**具体示例：** 函数类型 $A \to B$ 对应蕴含 $A \Rightarrow B$
+**具体示例：** 函数类型 \\(A \to B\\) 对应蕴含 \\(A \Rightarrow B\\)
 
-- 拥有一个 $A \to B$ 类型的项，等价于拥有从 $A$ 到 $B$ 的蕴含的证明
-- 构造这个证明的方法是：**假设** $A$ 成立（引入类型为 $A$ 的变量 $x$），然后**推导** $B$ 成立（构造类型为 $B$ 的项 $t$）
-- 这正是 Abs 规则：$\Gamma, x:A \vdash t : B$ 蕴含 $\Gamma \vdash \lambda x:A.t : A \to B$
+- 拥有一个 \\(A \to B\\) 类型的项，等价于拥有从 \\(A\\) 到 \\(B\\) 的蕴含的证明
+- 构造这个证明的方法是：**假设** \\(A\\) 成立（引入类型为 \\(A\\) 的变量 \\(x\\)），然后**推导** \\(B\\) 成立（构造类型为 \\(B\\) 的项 \\(t\\)）
+- 这正是 Abs 规则：\\(\Gamma, x:A \vdash t : B\\) 蕴含 \\(\Gamma \vdash \lambda x:A.t : A \to B\\)
 
 ```
 逻辑视角：假设 A，证明 B → 得出 A ⇒ B
 类型视角：给定 x:A，构造 t:B → 得出 λx:A.t : A → B
 ```
 
-**一个完整的 Curry-Howard 示例：** 自反蕴含 $A \Rightarrow A$
+**一个完整的 Curry-Howard 示例：** 自反蕴含 \\(A \Rightarrow A\\)
 
-- 逻辑视角：要证明 $A \Rightarrow A$，我们假设 $A$ 成立，然后直接得出 $A$（假设本身即是证明）
-- 类型视角：要构造 $A \to A$ 类型的项，引入 $x:A$，然后返回 $x$，得到 $\lambda x:A.x : A \to A$
+- 逻辑视角：要证明 \\(A \Rightarrow A\\)，我们假设 \\(A\\) 成立，然后直接得出 \\(A\\)（假设本身即是证明）
+- 类型视角：要构造 \\(A \to A\\) 类型的项，引入 \\(x:A\\)，然后返回 \\(x\\)，得到 \\(\lambda x:A.x : A \to A\\)
 
 ```
 命题：A ⇒ A（自反蕴含）
@@ -268,8 +268,8 @@ $$\text{若 } \Gamma, x:T_1 \vdash t : T_2 \text{ 且 } \Gamma \vdash v : T_1 \t
 
 #### 本章练习
 
-1. **构建推导树**：逐步构建推导树，证明 $f:\text{Bool} \to \text{Bool}, x:\text{Bool} \vdash f\ x : \text{Bool}$。
-2. **识别类型错误**：尝试为 $(\lambda x:\text{Bool}.\lambda y:\text{Bool}.x)\ \text{true}\ (\lambda z:\text{Bool}.z)$ 构建推导树，说明在哪一步失败、为什么失败。
+1. **构建推导树**：逐步构建推导树，证明 \\(f:\text{Bool} \to \text{Bool}, x:\text{Bool} \vdash f\ x : \text{Bool}\\)。
+2. **识别类型错误**：尝试为 \\((\lambda x:\text{Bool}.\lambda y:\text{Bool}.x)\ \text{true}\ (\lambda z:\text{Bool}.z)\\) 构建推导树，说明在哪一步失败、为什么失败。
 3. **动手实现（挑战）**：用你熟悉的编程语言实现一个简单的STLC类型检查器。提示：
    - 定义类型 `Type = Bool | Arrow(Type, Type)`
    - 定义项 `Term = Var(name) | Abs(name, Type, Term) | App(Term, Term)`
