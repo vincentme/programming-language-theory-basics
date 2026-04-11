@@ -20,6 +20,7 @@ jobs:
     env:
       MDBOOK_VERSION: "0.5.2"
       MDBOOK_MERMAID_VERSION: "0.17.0"
+      MDBOOK_KATEX_VERSION: "0.10.0-alpha"
     steps:
       - uses: actions/checkout@v4
 
@@ -41,7 +42,13 @@ jobs:
         with:
           tool: mdbook-mermaid@${{ env.MDBOOK_MERMAID_VERSION }}
 
-      # 4. 构建与部署
+      # 4. 使用专用 Action 安装 mdbook-katex（带缓存）
+      - name: 安装 mdbook-katex
+        uses: taiki-e/cache-cargo-install-action@v1
+        with:
+          tool: mdbook-katex@${{ env.MDBOOK_KATEX_VERSION }}
+
+      # 5. 构建与部署
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

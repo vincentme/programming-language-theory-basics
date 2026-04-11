@@ -8,7 +8,7 @@
 
 ### 9.1 类型推断的问题
 
-给定一个**无类型**的项 \\(t\\)，类型推断要找到一个替换 \\(\sigma\\)（将类型变量映射到类型），使得 \\(\sigma(\Gamma) \vdash t : T\\) 成立。
+给定一个**无类型**的项 $t$，类型推断要找到一个替换 $\sigma$（将类型变量映射到类型），使得 $\sigma(\Gamma) \vdash t : T$ 成立。
 
 **Curry风格 vs Church风格：** 5.8节已介绍两种风格的区别。在类型推断的语境下，Curry风格意味着项不带类型注解，需要推断而非检查。
 
@@ -20,11 +20,11 @@
 
 ML的类型推断算法（Hindley-Milner）基于**合一**（unification）：
 
-1. 为每个未知类型位置生成一个**类型变量**（如 \\(\alpha, \beta, \ldots\\)）
-2. 根据类型规则生成**约束**（如 \\(\alpha = \text{Bool} \to \beta\\)）
+1. 为每个未知类型位置生成一个**类型变量**（如 $\alpha, \beta, \ldots$）
+2. 根据类型规则生成**约束**（如 $\alpha = \text{Bool} \to \beta$）
 3. 用合一算法求解约束，找到最一般的替换
 
-**简单示例：** 推断 \\(\lambda f.\lambda x.f\ x\\) 的类型
+**简单示例：** 推断 $\lambda f.\lambda x.f\ x$ 的类型
 
 ```
 步骤1：为每个变量和子项生成类型变量
@@ -48,19 +48,19 @@ ML的类型推断算法（Hindley-Milner）基于**合一**（unification）：
   ∀β,γ. (β → γ) → β → γ
 ```
 
-> **关键理解**：约束不是凭空产生的，而是从**类型规则的逆向应用**中得到的。App规则说"若 \\(t_1 : T_1 \to T_2\\) 且 \\(t_2 : T_1\\)，则 \\(t_1\ t_2 : T_2\\)"——反过来，如果我们要让 \\(f\ x\\) 有类型，就必须让 \\(f\\) 的类型匹配 \\(\beta \to \gamma\\)（其中 \\(x : \beta\\)，结果 \\(: \gamma\\)），这就是约束 \\(\alpha = \beta \to \gamma\\) 的来源。
+> **关键理解**：约束不是凭空产生的，而是从**类型规则的逆向应用**中得到的。App规则说"若 $t_1 : T_1 \to T_2$ 且 $t_2 : T_1$，则 $t_1\ t_2 : T_2$"——反过来，如果我们要让 $f\ x$ 有类型，就必须让 $f$ 的类型匹配 $\beta \to \gamma$（其中 $x : \beta$，结果 $: \gamma$），这就是约束 $\alpha = \beta \to \gamma$ 的来源。
 
 ### 9.3 合一算法
 
 合一算法求解一组类型等式，寻找最一般的替换：
 
-$$\text{unify}(\alpha = T) = [\alpha \mapsto T]$$（若 \\(\alpha\\) 不在 \\(T\\) 中自由出现）
+$$\text{unify}(\alpha = T) = [\alpha \mapsto T]$$（若 $\alpha$ 不在 $T$ 中自由出现）
 
 $$\text{unify}(T_1 \to T_2 = T_3 \to T_4) = \text{unify}(T_1 = T_3) \cup \text{unify}(T_2 = T_4)$$
 
-> **Occur检查**：当 \\(\alpha\\) 出现在 \\(T\\) 中时，等式 \\(\alpha = T\\) 无解（如 \\(\alpha = \alpha \to \beta\\)），这对应递归类型。标准ML不含递归类型，因此occur检查失败意味着类型错误。
+> **Occur检查**：当 $\alpha$ 出现在 $T$ 中时，等式 $\alpha = T$ 无解（如 $\alpha = \alpha \to \beta$），这对应递归类型。标准ML不含递归类型，因此occur检查失败意味着类型错误。
 
-**合一示例：** 推断 \\(\lambda x.\lambda y.x\ y\\) 的类型
+**合一示例：** 推断 $\lambda x.\lambda y.x\ y$ 的类型
 
 ```
 步骤1：生成类型变量和约束
@@ -100,8 +100,8 @@ fun id -> (id true, id 1)  (* id 的类型被固定为某一种 *)
 
 #### 本章练习
 
-1. 用类型推断算法推断 \\(\lambda x.\lambda y.x\ y\\) 的类型，写出约束生成和合一的每一步。
+1. 用类型推断算法推断 $\lambda x.\lambda y.x\ y$ 的类型，写出约束生成和合一的每一步。
 2. 解释为什么 `fun f -> (f true, f 1)` 在ML中不合法，而 `let f = fun x -> x in (f true, f 1)` 合法。
-3. 什么是occur检查？为什么 \\(\alpha = \alpha \to \beta\\) 会导致无限类型？
+3. 什么是occur检查？为什么 $\alpha = \alpha \to \beta$ 会导致无限类型？
 
 ---

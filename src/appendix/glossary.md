@@ -3,23 +3,23 @@
 | 术语             | 英文                        | 简要定义                                                                |
 | ---------------- | --------------------------- | ----------------------------------------------------------------------- |
 | 项               | term                        | Lambda演算中的表达式                                                    |
-| 抽象             | abstraction                 | 函数定义，\\(\lambda x.t\\)                                                 |
-| 应用             | application                 | 函数调用，\\(t_1\ t_2\\)                                                    |
+| 抽象             | abstraction                 | 函数定义，$\lambda x.t$                                                 |
+| 应用             | application                 | 函数调用，$t_1\ t_2$                                                    |
 | 绑定变量         | bound variable              | 被抽象绑定的变量                                                        |
 | 自由变量         | free variable               | 不被任何抽象绑定的变量                                                  |
 | 封闭项/组合子     | closed term / combinator   | 没有自由变量的项（封闭项和组合子是同义词）                                |
-| 替换             | substitution                | \\([x \mapsto s]t\\)，将自由出现的\\(x\\)替换为\\(s\\)                              |
+| 替换             | substitution                | $[x \mapsto s]t$，将自由出现的$x$替换为$s$                              |
 | 变量捕获         | variable capture            | 替换时自由变量意外变为绑定变量                                          |
-| redex            | reducible expression        | 可归约表达式，形如\\((\lambda x.t_1)\ t_2\\)                                |
-| β归约            | β-reduction                 | 核心计算规则，\\((\lambda x.t_1)\ t_2 \longrightarrow [x \mapsto t_2]t_1\\) |
+| redex            | reducible expression        | 可归约表达式，形如$(\lambda x.t_1)\ t_2$                                |
+| β归约            | β-reduction                 | 核心计算规则，$(\lambda x.t_1)\ t_2 \longrightarrow [x \mapsto t_2]t_1$ |
 | α-等价           | α-equivalence               | 绑定变量重命名后的等价关系                                              |
-| η-归约           | η-reduction                 | 外延性等价，\\((\lambda x.f\ x) \to f\\)                                    |
+| η-归约           | η-reduction                 | 外延性等价，$(\lambda x.f\ x) \to f$                                    |
 | 范式             | normal form                 | 无法继续归约的项                                                        |
 | 值               | value                       | 求值策略定义的计算结果形式                                              |
 | 卡住状态         | stuck term                  | 非值但无法继续求值的项                                                  |
 | 合流性           | confluence                  | 不同归约路径最终汇合的性质                                              |
-| 类型判断         | type judgment               | \\(\Gamma \vdash t : T\\)                                                   |
-| 类型环境         | type context / environment  | 变量到类型的映射 \\(\Gamma\\)                                               |
+| 类型判断         | type judgment               | $\Gamma \vdash t : T$                                                   |
+| 类型环境         | type context / environment  | 变量到类型的映射 $\Gamma$                                               |
 | 类型规则         | typing rule                 | 推导类型判断的规则                                                      |
 | 类型安全         | type safety                 | 良类型程序不会出错                                                      |
 | 进展性           | progress                    | 良类型封闭项不是值就可求值                                              |
@@ -30,16 +30,16 @@
 | 小步语义         | small-step semantics        | 逐步描述计算过程                                                        |
 | 大步语义         | big-step semantics          | 直接描述计算最终结果                                                    |
 | Church编码       | Church encoding             | 用Lambda项编码数据和运算的方法                                          |
-| 不动点组合子     | fixed-point combinator      | 满足 \\(Y\ g = g\ (Y\ g)\\) 的组合子                                        |
-| 积类型           | product type                | \\(T_1 \times T_2\\)，表示一对值                                             |
-| 和类型           | sum type                    | \\(T_1 + T_2\\)，表示二选一的值                                              |
-| 记录类型         | record type                 | 命名字段的积类型 \\(\{l:T\}\\)                                               |
-| 递归类型         | recursive type              | \\(\mu X.T\\)，允许类型引用自身                                               |
-| 可变引用         | mutable reference           | \\(\text{Ref}(T)\\)，可变存储单元                                             |
-| 参数化多态       | parametric polymorphism     | \\(\forall X.T\\)，对任意类型抽象                                             |
-| 存在类型         | existential type            | \\(\exists X.T\\)，隐藏具体类型的抽象                                        |
-| 类型算子         | type operator               | \\(\lambda X.T\\)，以类型为输入的函数                                        |
-| 子类型           | subtype                     | \\(S <: T\\)，S的值可用于期望T的位置                                          |
+| 不动点组合子     | fixed-point combinator      | 满足 $Y\ g = g\ (Y\ g)$ 的组合子                                        |
+| 积类型           | product type                | $T_1 \times T_2$，表示一对值                                             |
+| 和类型           | sum type                    | $T_1 + T_2$，表示二选一的值                                              |
+| 记录类型         | record type                 | 命名字段的积类型 $\{l:T\}$                                               |
+| 递归类型         | recursive type              | $\mu X.T$，允许类型引用自身                                               |
+| 可变引用         | mutable reference           | $\text{Ref}(T)$，可变存储单元                                             |
+| 参数化多态       | parametric polymorphism     | $\forall X.T$，对任意类型抽象                                             |
+| 存在类型         | existential type            | $\exists X.T$，隐藏具体类型的抽象                                        |
+| 类型算子         | type operator               | $\lambda X.T$，以类型为输入的函数                                        |
+| 子类型           | subtype                     | $S <: T$，S的值可用于期望T的位置                                          |
 | 协变             | covariant                   | 子类型关系与构造方向一致                                                   |
 | 逆变             | contravariant               | 子类型关系与构造方向相反                                                   |
 | 不变             | invariant                   | 子类型关系要求类型完全相同                                                 |

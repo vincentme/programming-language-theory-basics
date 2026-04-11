@@ -12,7 +12,7 @@ $$\begin{aligned}
 \mathbf{test} &= \lambda b.\lambda m.\lambda n.b\ m\ n
 \end{aligned}$$
 
-**验证 \\(\mathbf{test}\ \mathbf{true}\ a\ b \longrightarrow a\\)：**
+**验证 $\mathbf{test}\ \mathbf{true}\ a\ b \longrightarrow a$：**
 
 $$\begin{aligned}
 \mathbf{test}\ \mathbf{true}\ a\ b &= (\lambda b.\lambda m.\lambda n.b\ m\ n)\ (\lambda t.\lambda f.t)\ a\ b \\

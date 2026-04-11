@@ -12,8 +12,10 @@ default-theme = "light"
 preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/vincentme/programming-language-theory-basics"
 edit-url-template = "https://github.com/vincentme/programming-language-theory-basics/edit/main/{path}"
-mathjax-support = true
 # additional-css = ["src/theme/custom.css"]
+
+[preprocessor.katex]
+after = ["links"]
 
 [output.html.fold]
 enable = true
