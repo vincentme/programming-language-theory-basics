@@ -10,16 +10,15 @@ build-dir = "book"
 [output.html]
 default-theme = "light"
 preferred-dark-theme = "navy"
+no-section-label = true
 git-repository-url = "https://github.com/vincentme/programming-language-theory-basics"
 edit-url-template = "https://github.com/vincentme/programming-language-theory-basics/edit/main/{path}"
-# additional-css = ["src/theme/custom.css"]
 
 [preprocessor.katex]
 after = ["links"]
 
 [output.html.fold]
 enable = true
-level = 1
 
 [output.html.search]
 enable = true

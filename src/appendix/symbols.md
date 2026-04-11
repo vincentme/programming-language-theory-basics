@@ -2,6 +2,11 @@
 
 | 符号                    | 读法                       | 含义         |
 | ----------------------- | -------------------------- | ------------ |
+| $\land$                 | and                        | 逻辑与（且） |
+| $\lor$                  | or                         | 逻辑或（或） |
+| $\Rightarrow$           | implies                    | 逻辑蕴含     |
+| $\forall$               | for all                    | 全称量词     |
+| $\exists$               | exists                     | 存在量词     |
 | $\lambda x.t$           | lambda x dot t             | 函数定义     |
 | $t_1\ t_2$              | t1 applied to t2           | 函数应用     |
 | $\equiv_\alpha$         | alpha-equivalent to        | α-等价       |
