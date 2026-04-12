@@ -1,17 +1,17 @@
 # 总结
 
-- [开始之前：预备知识检查清单](preface.md)
+- [开始之前：如何使用本教程](preface.md)
 
 # 基础工具
 
 - [第零章 导论：为什么需要类型系统](ch00-intro.md)
 - [第一章 数学基础](ch01-math.md)
-- [第二章 形式文法与BNF范式](ch02-grammar.md)
+- [第二章 形式文法与 BNF](ch02-grammar.md)
 
 # 计算模型
 
-- [第三章 Lambda演算基础](ch03-lambda-basics.md)
-- [第四章 Lambda演算中的计算](ch04-lambda-computation.md)
+- [第三章 Lambda 演算基础](ch03-lambda-basics.md)
+- [第四章 Lambda 演算中的计算](ch04-lambda-computation.md)
 
 # 类型系统
 
@@ -28,5 +28,5 @@
 - [附录B：符号速查表](appendix/symbols.md)
 - [附录C：自检问题](appendix/self-check.md)
 - [附录D：不动点组合子与递归（进阶选读）](appendix/fixed-point.md)
-- [附录E：Church编码（进阶选读）](appendix/church-encoding.md)
-- [学习建议](appendix/study-tips.md)
+- [附录E：Church 编码（进阶选读）](appendix/church-encoding.md)
+- [附录F：学习建议](appendix/study-tips.md)
